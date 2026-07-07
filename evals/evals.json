@@ -1,0 +1,23 @@
+{
+  "skill_name": "annotate-code",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "帮我在 C:\\Users\\VK\\.claude\\skills\\annotate-code-workspace\\test-project 里给 login 和 create_session 这两个函数加注释，同时分析它们的调用关系。",
+      "expected_output": "为 login() 和 create_session() 添加 Python docstring 注释，生成 annotate-code/ 文件夹，包含 README.md、relations.json、functions/*.md、call-graph.md。注释应包含功能描述、参数说明、返回值说明。调用关系应标注 login 调用 create_session 和 verifyPassword。",
+      "files": []
+    },
+    {
+      "id": 2,
+      "prompt": "帮我把 C:\\Users\\VK\\.claude\\skills\\annotate-code-workspace\\test-project\\src\\models.py 这个文件里的所有函数和类都加上注释。",
+      "expected_output": "为 models.py 中的 User 类、UserRepository 类及其所有方法添加注释。注释跟随 Python Google-style docstring 格式。",
+      "files": []
+    },
+    {
+      "id": 3,
+      "prompt": "帮我把 C:\\Users\\VK\\.claude\\skills\\annotate-code-workspace\\test-project 整个项目的代码都加上注释，记录所有函数之间的调用关系。",
+      "expected_output": "全项目扫描，为 auth.py、models.py、main.py 中所有未注释的函数和类添加注释。生成完整的 annotate-code/ 文档。标注跨文件调用关系（如 main.py 的 run_login_flow 调用 auth.py 的 login）。",
+      "files": []
+    }
+  ]
+}
