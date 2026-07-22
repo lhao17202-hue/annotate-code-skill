@@ -5,18 +5,39 @@
       "id": 1,
       "prompt": "帮我在 C:\\Users\\VK\\.claude\\skills\\annotate-code-workspace\\test-project 里给 login 和 create_session 这两个函数加注释，同时分析它们的调用关系。",
       "expected_output": "为 login() 和 create_session() 添加 Python docstring 注释，生成 annotate-code/ 文件夹，包含 README.md、relations.json、functions/*.md、call-graph.md。注释应包含功能描述、参数说明、返回值说明。调用关系应标注 login 调用 create_session 和 verifyPassword。",
+      "expectations": [
+        "Adds Google-style Python docstrings directly above or inside login() and create_session() without changing executable code.",
+        "Each new docstring includes a functional summary plus Args and Returns sections when the signature requires them.",
+        "Creates annotate-code/README.md, annotate-code/relations.json, annotate-code/functions/*.md, and annotate-code/call-graph.md.",
+        "Records login() calling create_session() and verifyPassword() in the generated relationship docs.",
+        "Marks external library or standard-library calls separately instead of treating them as project functions."
+      ],
       "files": []
     },
     {
       "id": 2,
       "prompt": "帮我把 C:\\Users\\VK\\.claude\\skills\\annotate-code-workspace\\test-project\\src\\models.py 这个文件里的所有函数和类都加上注释。",
       "expected_output": "为 models.py 中的 User 类、UserRepository 类及其所有方法添加注释。注释跟随 Python Google-style docstring 格式。",
+      "expectations": [
+        "Finds every top-level class and method in src/models.py that lacks a complete comment.",
+        "Uses Google-style Python docstrings consistently for User, UserRepository, and their methods.",
+        "Documents attributes, parameters, returns, and important side effects where applicable.",
+        "Skips or preserves already complete comments instead of duplicating them.",
+        "Does not rename classes, functions, variables, or reformat unrelated code."
+      ],
       "files": []
     },
     {
       "id": 3,
       "prompt": "帮我把 C:\\Users\\VK\\.claude\\skills\\annotate-code-workspace\\test-project 整个项目的代码都加上注释，记录所有函数之间的调用关系。",
       "expected_output": "全项目扫描，为 auth.py、models.py、main.py 中所有未注释的函数和类添加注释。生成完整的 annotate-code/ 文档。标注跨文件调用关系（如 main.py 的 run_login_flow 调用 auth.py 的 login）。",
+      "expectations": [
+        "Scans the project and reports the source-file scope before editing.",
+        "Annotates uncommented functions and classes in auth.py, models.py, and main.py while skipping generated, dependency, build, and test directories.",
+        "Generates complete annotate-code/ documentation with README.md, relations.json, functions/*.md, and call-graph.md.",
+        "Captures cross-file calls such as main.py run_login_flow() calling auth.py login().",
+        "Reports processed and skipped counts with reasons at the end."
+      ],
       "files": []
     }
   ]
