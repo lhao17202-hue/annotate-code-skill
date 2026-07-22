@@ -132,6 +132,8 @@ annotate-code/
 └── call-graph.md       # Mermaid 调用关系图
 ```
 
+如果 `annotate-code/` 已经存在，只更新上述生成文档文件。保留目录中的用户自定义文件，并在最终汇报中说明覆盖了哪些已生成文件。
+
 各文件的内容格式和字段说明见 `references/output-format.md`。
 
 ---

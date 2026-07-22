@@ -1,7 +1,7 @@
 ---
 name: annotate-code
 description: >
-  Automatically adds comments to functions and classes in your project, and analyzes/documentes call relationships.
+  Automatically adds comments to functions and classes in your project, and analyzes/documents call relationships.
   Only triggers when the user explicitly mentions: "add comments", "annotate function/class", "comment code", "generate code documentation", "document call relationships", "analyze code dependencies/call chains", "write function comments", "annotate entire project".
 ---
 
@@ -131,6 +131,8 @@ annotate-code/
 ├── functions/          # Per-file detailed documentation
 └── call-graph.md       # Mermaid call graph
 ```
+
+If `annotate-code/` already exists, update only the generated documentation files above. Preserve unrelated user files in that directory and mention any overwritten generated files in the final report.
 
 See `references/output-format.md` for content format and field specifications.
 
